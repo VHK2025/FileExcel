@@ -19,3 +19,17 @@ gitHub
     git remote add origin git@github.com:VHK2025/FileExcel.git
     git branch -M main
     git push -u origin main
+
+Supprimer un fichier du dépôt
+    Cas 1 : Tu veux supprimer le fichier du dépôt ET du dossier local
+        git rm README.txt
+        git commit -m "Supprime README.txt"
+        git push
+
+    Cas 2 : Tu veux le supprimer du dépôt, mais le garder localement
+
+    👉 Exemple : tu veux garder get_around_delay_analysis.xlsx sur ton PC, mais ne plus qu’il soit suivi par Git.
+
+        git rm --cached get_around_delay_analysis.xlsx
+        git commit -m "Retire get_around_delay_analysis.xlsx du suivi Git"
+        git push
