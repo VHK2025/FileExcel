@@ -34,3 +34,16 @@ Supprimer un fichier du dépôt
         git rm --cached get_around_delay_analysis.xlsx
         git commit -m "Retire get_around_delay_analysis.xlsx du suivi Git"
         git push
+
+
+# 1) Récupère les commits distants et rejoue les tiens par-dessus
+git pull --rebase origin main
+
+# 2) S’il y a un conflit (probable sur README.txt) :
+#    - ouvre le fichier, garde la bonne version, supprime les marqueurs <<<<<<< ======= >>>>>>>
+#    - puis :
+git add README.txt
+git rebase --continue
+
+# 3) Envoie après rebase
+git push
